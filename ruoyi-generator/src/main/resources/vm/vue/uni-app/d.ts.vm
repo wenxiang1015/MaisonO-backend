@@ -1,0 +1,7 @@
+export type ${BusinessName} = {
+#foreach($column in $columns)
+#if(!$table.isSuperColumn($column.javaField))
+  ${column.javaField}?: #if($column.javaType == 'String')string#elseif($column.javaType == 'Integer' || $column.javaType == 'Long' || $column.javaType == 'Double' || $column.javaType == 'Float' || $column.javaType == 'BigDecimal')number#elseif($column.javaType == 'Boolean')boolean#elseif($column.javaType == 'Date')string#elseany#end
+#end
+#end
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.base.mapper.BaseGoodsCategoryMapper">
+
+    <sql id="selectBaseGoodsCategoryVo">
+        SELECT
+            goods_id,
+            category_id
+        FROM
+            base_goods_category
+    </sql>
+
+    <select id="selectBaseGoodsCategoryList" parameterType="BaseGoodsCategory" resultType="BaseGoodsCategory">
+        <include refid="selectBaseGoodsCategoryVo"/>
+        <where>  
+            <if test="goodsId != null "> and goods_id = #{goodsId}</if>
+            <if test="categoryId != null "> and category_id = #{categoryId}</if>
+        </where>
+    </select>
+
+    <select id="selectCategoryIdsByGoodsId" resultType="Long">
+        SELECT
+            category_id
+        FROM
+            base_goods_category
+        where goods_id = #{goodsId}
+    </select>
+
+    <insert id="batchInsertBaseGoodsCategory" >
+        insert into base_goods_category(goods_id,category_id) values 
+        <foreach collection="categoryIds" item="categoryId" index="index" separator=",">
+            (#{goodsId}, #{categoryId})
+        </foreach>
+    </insert>
+
+    <delete id="deleteBaseGoodsCategoryByGoodsId" >
+        delete from base_goods_category where goods_id = #{goodsId}
+    </delete>
+
+</mapper>

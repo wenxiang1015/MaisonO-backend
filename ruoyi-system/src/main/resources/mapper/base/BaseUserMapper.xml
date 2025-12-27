@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.base.mapper.BaseUserMapper">
+
+    <sql id="selectBaseUserVo">
+        SELECT
+            u.id,
+            u.open_id,
+            u.nick_name,
+            u.gender,
+            u.avatar_url,
+            u.mobile_no,
+            u.real_name,
+            u.birthday,
+            u.address,
+            u.qr_code,
+            u.password,
+            u.del_flag,
+            u.create_by,
+            u.create_time,
+            u.update_by,
+            u.update_time,
+            u.remark
+        FROM
+            base_user u
+    </sql>
+
+    <select id="selectBaseUserList" parameterType="BaseUser" resultType="BaseUser">
+        <include refid="selectBaseUserVo"/>
+        <where>  
+            <if test="openId != null  and openId != ''"> and u.open_id = #{openId}</if>
+            <if test="nickName != null  and nickName != ''"> and u.nick_name like concat('%', #{nickName}, '%')</if>
+            <if test="gender != null  and gender != ''"> and u.gender = #{gender}</if>
+            <if test="mobileNo != null  and mobileNo != ''"> and u.mobile_no = #{mobileNo}</if>
+            <if test="realName != null  and realName != ''"> and u.real_name like concat('%', #{realName}, '%')</if>
+        </where>
+        order by u.id desc
+    </select>
+    
+    <select id="selectBaseUserById" parameterType="Long" resultType="BaseUser">
+        <include refid="selectBaseUserVo"/>
+        where u.id = #{id}
+    </select>
+
+    <insert id="insertBaseUser" parameterType="BaseUser">
+        insert into base_user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="openId != null">open_id,</if>
+            <if test="nickName != null">nick_name,</if>
+            <if test="gender != null">gender,</if>
+            <if test="avatarUrl != null">avatar_url,</if>
+            <if test="mobileNo != null">mobile_no,</if>
+            <if test="realName != null">real_name,</if>
+            <if test="birthday != null">birthday,</if>
+            <if test="address != null">address,</if>
+            <if test="qrCode != null">qr_code,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="password != null">`password`,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="openId != null">#{openId},</if>
+            <if test="nickName != null">#{nickName},</if>
+            <if test="gender != null">#{gender},</if>
+            <if test="avatarUrl != null">#{avatarUrl},</if>
+            <if test="mobileNo != null">#{mobileNo},</if>
+            <if test="realName != null">#{realName},</if>
+            <if test="birthday != null">#{birthday},</if>
+            <if test="address != null">#{address},</if>
+            <if test="qrCode != null">#{qrCode},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="password != null">#{password},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBaseUser" parameterType="BaseUser">
+        update base_user
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="openId != null">open_id = #{openId},</if>
+            <if test="nickName != null">nick_name = #{nickName},</if>
+            <if test="gender != null">gender = #{gender},</if>
+            <if test="avatarUrl != null">avatar_url = #{avatarUrl},</if>
+            <if test="mobileNo != null">mobile_no = #{mobileNo},</if>
+            <if test="realName != null">real_name = #{realName},</if>
+            <if test="birthday != null">birthday = #{birthday},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="qrCode != null">qr_code = #{qrCode},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="password != null">`password` = #{password},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBaseUserById" parameterType="Long">
+        delete from base_user where id = #{id}
+    </delete>
+
+    <delete id="deleteBaseUserByIds" parameterType="String">
+        delete from base_user where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectBaseUserByMobileNo" resultType="BaseUser" >
+        <include refid="selectBaseUserVo"/>
+        where u.mobile_no = #{mobileNo}
+    </select>
+
+</mapper>

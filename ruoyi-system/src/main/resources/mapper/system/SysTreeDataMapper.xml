@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysTreeDataMapper">
+
+    <sql id="selectSysTreeDataVo">
+        SELECT
+            d.id,
+            d.pid,
+            d.label,
+            d.type,
+            d.color,
+            d.del_flag,
+            d.create_by,
+            d.create_time,
+            d.update_by,
+            d.update_time,
+            d.remark,
+            p.label parentLabel
+        FROM
+            sys_tree_data d
+            left join sys_tree_data p on p.id = d.pid
+    </sql>
+
+    <select id="selectSysTreeDataList" parameterType="SysTreeData" resultType="SysTreeData">
+        <include refid="selectSysTreeDataVo"/>
+        <where>  
+            <if test="pid != null "> and d.pid = #{pid}</if>
+            <if test="label != null  and label != ''"> and d.label = #{label}</if>
+            <if test="type != null "> and d.type = #{type}</if>
+            <if test="parentLabel != null  and parentLabel != ''"> and p.label like concat('%',#{parentLabel},'%')</if>
+        </where>
+    </select>
+
+    <select id="selectSysTreeDataById" parameterType="Long" resultType="SysTreeData">
+        <include refid="selectSysTreeDataVo"/>
+        where d.id = #{id}
+    </select>
+
+    <insert id="insertSysTreeData" parameterType="SysTreeData" useGeneratedKeys="true" keyProperty="id">
+        insert into sys_tree_data
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="pid != null">pid,</if>
+            <if test="label != null">label,</if>
+            <if test="type != null">type,</if>
+            <if test="color != null">color,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="pid != null">#{pid},</if>
+            <if test="label != null">#{label},</if>
+            <if test="type != null">#{type},</if>
+            <if test="color != null">#{color},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysTreeData" parameterType="SysTreeData">
+        update sys_tree_data
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="pid != null">pid = #{pid},</if>
+            <if test="label != null">label = #{label},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="color != null">color = #{color},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSysTreeDataById" parameterType="Long">
+        delete from sys_tree_data where id = #{id}
+    </delete>
+
+    <delete id="deleteSysTreeDataByIds" parameterType="String">
+        delete from sys_tree_data where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

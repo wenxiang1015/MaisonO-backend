@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.base.mapper.BaseHotSearchMapper">
+
+    <sql id="selectBaseHotSearchVo">
+        SELECT
+            id,
+            word,
+            nums,
+            del_flag,
+            create_by,
+            create_time,
+            update_by,
+            update_time,
+            remark
+        FROM
+            base_hot_search
+    </sql>
+
+    <select id="selectBaseHotSearchList" parameterType="BaseHotSearch" resultType="BaseHotSearch">
+        <include refid="selectBaseHotSearchVo"/>
+        <where>  
+            <if test="word != null  and word != ''">and word = #{word}</if>
+        </where>
+        order by nums desc
+        <if test="topNums != null and topNums > 0">limit #{topNums}</if>
+    </select>
+
+    <select id="selectBaseHotSearchById" parameterType="Long" resultType="BaseHotSearch">
+        <include refid="selectBaseHotSearchVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertBaseHotSearch" parameterType="BaseHotSearch" useGeneratedKeys="true" keyProperty="id">
+        insert into base_hot_search
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="word != null">word,</if>
+            <if test="nums != null">nums,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="word != null">#{word},</if>
+            <if test="nums != null">#{nums},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBaseHotSearch" parameterType="BaseHotSearch">
+        update base_hot_search
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="word != null">word = #{word},</if>
+            <if test="nums != null">nums = #{nums},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBaseHotSearchByIds" parameterType="String">
+        delete from base_hot_search where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectBaseHotSearchByWord" resultType="BaseHotSearch" >
+        <include refid="selectBaseHotSearchVo"/>
+        where word = #{word}
+    </select>
+
+</mapper>

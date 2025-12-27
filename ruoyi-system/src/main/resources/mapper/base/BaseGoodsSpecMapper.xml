@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.base.mapper.BaseGoodsSpecMapper">
+
+    <sql id="selectBaseGoodsSpecVo">
+        SELECT
+            s.id,
+            s.goods_id,
+            s.spec,
+            s.nums,
+            s.cost_price,
+            s.price,
+            s.sale_price,
+            s.member_price,
+            s.del_flag,
+            s.create_by,
+            s.create_time,
+            s.update_by,
+            s.update_time,
+            s.remark,
+            g.`name`
+        FROM
+            base_goods_spec s
+            INNER JOIN base_goods g on g.id = s.goods_id
+    </sql>
+
+    <select id="selectBaseGoodsSpecList" parameterType="BaseGoodsSpec" resultType="BaseGoodsSpec">
+        <include refid="selectBaseGoodsSpecVo"/>
+        <where>  
+            <if test="spec != null  and spec != ''"> and s.spec = #{spec}</if>
+            <if test="goodsId != null  and goodsId != ''"> and s.goods_id = #{goodsId}</if>
+            <if test="name != null  and name != ''"> and g.`name` = #{name}</if>
+        </where>
+    </select>
+
+    <select id="selectBaseGoodsSpecById" parameterType="Long" resultType="BaseGoodsSpec">
+        <include refid="selectBaseGoodsSpecVo"/>
+        where s.id = #{id}
+    </select>
+
+    <insert id="insertBaseGoodsSpec" parameterType="BaseGoodsSpec">
+        insert into base_goods_spec
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="spec != null">spec,</if>
+            <if test="nums != null">nums,</if>
+            <if test="costPrice != null">cost_price,</if>
+            <if test="price != null">price,</if>
+            <if test="salePrice != null">sale_price,</if>
+            <if test="memberPrice != null">member_price,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="goodsId != null">goods_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="spec != null">#{spec},</if>
+            <if test="nums != null">#{nums},</if>
+            <if test="costPrice != null">#{costPrice},</if>
+            <if test="price != null">#{price},</if>
+            <if test="salePrice != null">#{salePrice},</if>
+            <if test="memberPrice != null">#{memberPrice},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="goodsId != null">#{goodsId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBaseGoodsSpec" parameterType="BaseGoodsSpec">
+        update base_goods_spec
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="spec != null">spec = #{spec},</if>
+            <if test="goodsId != null">goods_id = #{goodsId},</if>
+            <if test="nums != null">nums = #{nums},</if>
+            <if test="costPrice != null">cost_price = #{costPrice},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="salePrice != null">sale_price = #{salePrice},</if>
+            <if test="memberPrice != null">member_price = #{memberPrice},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBaseGoodsSpecById" parameterType="Long">
+        delete from base_goods_spec where id = #{id}
+    </delete>
+
+    <delete id="deleteBaseGoodsSpecByIds" parameterType="String">
+        delete from base_goods_spec where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

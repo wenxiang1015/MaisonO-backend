@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.base.mapper.BaseGoodsMapper">
+
+    <sql id="selectBaseGoodsVo">
+        SELECT
+            t.id,
+            t.CODE,
+            t.NAME,
+            t.img,
+            t.swiper_imgs,
+            t.detail_imgs,
+            t.video,
+            t.label,
+            t.description,
+            t.del_flag,
+            t.create_by,
+            t.create_time,
+            t.update_by,
+            t.update_time,
+            t.remark
+        FROM
+            base_goods t
+    </sql>
+
+    <select id="selectBaseGoodsList" parameterType="BaseGoods" resultType="BaseGoods">
+        <include refid="selectBaseGoodsVo"/>
+        <where>  
+            <if test="code != null  and code != ''"> and t.code = #{code}</if>
+            <if test="name != null  and name != ''"> and t.name like concat('%', #{name}, '%')</if>
+            <if test="label != null  and label != ''"> and t.label like concat('%', #{label}, '%')</if>
+            <if test="categoryIds != null and categoryIds.size() > 0" >
+                and t.id in
+                (
+                    select DISTINCT gc.goods_id from base_goods_category gc where gc.category_id in
+                    <foreach item="categoryId" collection="categoryIds" open="(" separator="," close=")">
+                        #{categoryId}
+                    </foreach>
+                )
+            </if>
+            <if test="categoryId != null">
+                and t.id in (
+                    select DISTINCT gc.goods_id from base_goods_category gc where gc.category_id = #{categoryId}
+                )
+            </if>
+        </where>
+    </select>
+
+    <select id="selectBaseGoodsById" parameterType="Long" resultType="BaseGoods">
+        <include refid="selectBaseGoodsVo"/>
+        where t.id = #{id}
+    </select>
+
+    <insert id="insertBaseGoods" parameterType="BaseGoods" useGeneratedKeys="true" keyProperty="id">
+        insert into base_goods
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="code != null">code,</if>
+            <if test="name != null">name,</if>
+            <if test="img != null">img,</if>
+            <if test="swiperImgs != null">swiper_imgs,</if>
+            <if test="detailImgs != null">detail_imgs,</if>
+            <if test="video != null">video,</if>
+            <if test="label != null">label,</if>
+            <if test="description != null">description,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="code != null">#{code},</if>
+            <if test="name != null">#{name},</if>
+            <if test="img != null">#{img},</if>
+            <if test="swiperImgs != null">#{swiperImgs},</if>
+            <if test="detailImgs != null">#{detailImgs},</if>
+            <if test="video != null">#{video},</if>
+            <if test="label != null">#{label},</if>
+            <if test="description != null">#{description},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBaseGoods" parameterType="BaseGoods">
+        update base_goods
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="code != null">code = #{code},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="img != null">img = #{img},</if>
+            <if test="swiperImgs != null">swiper_imgs = #{swiperImgs},</if>
+            <if test="detailImgs != null">detail_imgs = #{detailImgs},</if>
+            <if test="video != null">video = #{video},</if>
+            <if test="label != null">label = #{label},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBaseGoodsById" parameterType="Long">
+        delete from base_goods where id = #{id}
+    </delete>
+
+    <delete id="deleteBaseGoodsByIds" parameterType="String">
+        delete from base_goods where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
